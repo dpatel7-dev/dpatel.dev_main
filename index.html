@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dpatel.dev</title>
+<link rel="icon" type="image/png" href="Favicons/mainlogo.png">
+<!-- 
+ !MADE BY DHRUV PATEL 2026!
+ THIS CODE IS NOT OPEN SOURCE WHICH MEANS YOU CANNOT COPY THIS
+ THIS CODE IS MADE USING STACKBLITZ AND DEPLOYED USING NETLIFY
+ THIS CODE HAS GoldenRatio CONSOLE INTEGRATED into it
+ THIS CODE AND ONLY THIS CODE AS THE GoldenRatio INTERFACE LICENCE
+ YOU MAY NOT USE THE GoldenRatio CONSOLE IN YOUR INDIVIDUAL CODE
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-overlay: rgba(0, 0, 0, 0.6);
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(16px);
+    --accent-color: #ffffff;
+    --active-color: #10b981; 
+    --text-muted: #a1a1aa;
+    --transition-speed: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'JetBrains Mono', monospace;
+    background-color: #1a1a1a; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden; 
+  } 
+
+  body::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: -1;
+  }
+
+  /* === Main Content (Optimized for JS Trigger) === */
+  .hero-content {
+    opacity: 0;
+    transform: translateY(20px);
+    z-index: 10;
+  }
+  
+  .hero-content.animate-entry {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  h1 {
+    font-size: 4.5rem;
+    margin: 0 0 1rem 0;
+    font-weight: 700;
+    letter-spacing: -2px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 580px;
+    color: var(--text-muted);
+    margin: 0 auto 2rem auto;
+    padding: 0 20px;
+  }
+
+  .kbd-hint {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    margin-top: 1rem;
+  }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === UI Buttons === */
+  #mobileToggleBtn {
+    position: fixed; top: 20px; right: 20px; z-index: 3000;
+    background: var(--glass-bg);
+    color: white; 
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    padding: 10px 16px; 
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer; 
+    border-radius: 8px; 
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+  }
+  #mobileToggleBtn:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  #updatesBtn {
+    position: fixed; top: 20px; left: 20px; z-index: 3000;
+    background: var(--glass-bg);
+    color: white; 
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    padding: 10px 16px; 
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none; 
+    border-radius: 8px; 
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+  }
+  
+  #updatesBtn:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(2px); 
+  }
+
+  /* === NEW BLUE GAME BUTTON === */
+  #playgame {
+    position: fixed; 
+    top: 20px; 
+    left: 180px; /* Offset to sit next to Updates button */
+    z-index: 3000;
+    
+    /* Blue Glass Theme */
+    background: rgba(20, 30, 60, 0.6); 
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: white; 
+    backdrop-filter: var(--glass-blur);
+    
+    padding: 10px 16px; 
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none; 
+    border-radius: 8px; 
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+  }
+
+  #playgame:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    transform: translateY(2px); 
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  }
+
+  /* Standard Green Dot */
+  .status-dot {
+    width: 8px; height: 8px;
+    background-color: var(--active-color); 
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--active-color);
+    animation: pulse 2s infinite;
+  }
+
+  /* Blue Dot Variant */
+  .status-dot.blue {
+    background-color: #3b82f6; 
+    box-shadow: 0 0 8px #3b82f6;
+    animation: pulse-blue 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  @keyframes pulse-blue {
+    0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  }
+
+  /* === Flywheel Overlay === */
+  #flywheelOverlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(20px); 
+    opacity: 0; pointer-events: none; 
+    transition: opacity 0.3s ease;
+    display: flex; justify-content: center; align-items: center; 
+    z-index: 2000;
+  }
+  #flywheelOverlay.active {
+    opacity: 1; pointer-events: all;
+  }
+
+  .flywheel-hub {
+    position: relative; width: 10px; height: 10px; 
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(0) rotate(-45deg);
+  }
+  #flywheelOverlay.active .flywheel-hub {
+    transform: scale(1) rotate(0deg);
+  }
+
+  .flywheel-item {
+    position: absolute; top: 50%; left: 50%;
+    width: 140px; height: 46px;
+    margin-top: -23px; margin-left: -70px;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'JetBrains Mono', monospace; 
+    font-weight: 700;
+    color: #fff; 
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 100px; 
+    text-decoration: none; font-size: 0.9rem; 
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .flywheel-item::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: var(--hover-bg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+  
+  .flywheel-item:hover {
+    transform: scale(1.1);
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    z-index: 10;
+  }
+  .flywheel-item:hover::before { opacity: 0.6; }
+
+  #overlay-instruction {
+    position: absolute; bottom: 100px;
+    color: var(--text-muted); font-size: 0.8rem;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* === Responsive === */
+  @media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    .flywheel-item { width: 110px; height: 40px; font-size: 0.8rem; margin-left: -55px; margin-top: -20px;}
+  }
+
+  @media (max-width: 600px) {
+    /* Stack the game button under update logs on small screens */
+    #playgame {
+      top: 70px; 
+      left: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 2.5rem; }
+    p { font-size: 0.95rem; }
+    .kbd-hint { display: none; }
+    #overlay-instruction { bottom: 40px; }
+  }
+
+  /* === LOADER STYLES === */
+  #global-loader-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: #1a1a1a;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease-out, visibility 0.6s;
+  }
+
+  .loader {
+    position: relative;
+    width: 96px; height: 96px;
+    transform: rotate(45deg);
+    animation: loaderEntry 0.4s ease-out forwards;
+  }
+
+  @keyframes loaderEntry {
+    from { opacity: 0; transform: scale(0.9) rotate(45deg); }
+    to { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+
+  .loader-square {
+    position: absolute;
+    top: 0; left: 0;
+    width: 28px; height: 28px;
+    margin: 2px;
+    background: white;
+    animation: square-animation 10s ease-in-out infinite both;
+  }
+
+  .loader-square:nth-of-type(0) { animation-delay: 0s; }
+  .loader-square:nth-of-type(1) { animation-delay: -1.4285714286s; }
+  .loader-square:nth-of-type(2) { animation-delay: -2.8571428571s; }
+  .loader-square:nth-of-type(3) { animation-delay: -4.2857142857s; }
+  .loader-square:nth-of-type(4) { animation-delay: -5.7142857143s; }
+  .loader-square:nth-of-type(5) { animation-delay: -7.1428571429s; }
+  .loader-square:nth-of-type(6) { animation-delay: -8.5714285714s; }
+  .loader-square:nth-of-type(7) { animation-delay: -10s; }
+
+  @keyframes square-animation {
+    0% { left: 0; top: 0; }
+    10.5% { left: 0; top: 0; }
+    12.5% { left: 32px; top: 0; }
+    23% { left: 32px; top: 0; }
+    25% { left: 64px; top: 0; }
+    35.5% { left: 64px; top: 0; }
+    37.5% { left: 64px; top: 32px; }
+    48% { left: 64px; top: 32px; }
+    50% { left: 32px; top: 32px; }
+    60.5% { left: 32px; top: 32px; }
+    62.5% { left: 32px; top: 64px; }
+    73% { left: 32px; top: 64px; }
+    75% { left: 0; top: 64px; }
+    85.5% { left: 0; top: 64px; }
+    87.5% { left: 0; top: 32px; }
+    98% { left: 0; top: 32px; }
+    100% { left: 0; top: 0; }
+  }
+
+  .loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="global-loader-overlay">
+  <div class="loader">
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+    <div class="loader-square"></div>
+  </div>
+</div>
+
+<div class="hero-content">
+  <h1>dpatel.dev</h1>
+  <p>Welcome to my personal website. Explore my projects, skills, and more. Press G to access the menu, it may be different on some pages due to functionality. Unfortunatly this site is mainly for desktop and some features may not work on mobile. </p>
+  
+  <div class="kbd-hint">Press <kbd style="font-family: inherit; font-weight: bold; color: #fff;">G</kbd> for Menu</div>
+</div>
+
+<a href="keyprojects.html" id="updatesBtn">
+    <span class="status-dot"></span>
+    Key Projects
+</a>
+
+<a href="Games/dpatelgg.html" id="playgame">
+  <span class="status-dot blue"></span>
+  dpatel.gg
+</a>
+
+<button id="mobileToggleBtn" aria-label="Open menu">MENU</button>
+
+<div id="flywheelOverlay" tabindex="-1" aria-label="Navigation menu overlay" role="dialog" aria-modal="true" hidden>
+  <div class="flywheel-hub" id="flywheelHub" aria-label="Flywheel menu"></div>
+  <div id="overlay-instruction">Press [ESC] to Close</div>
+</div>
+
+<script src="global-player.js"></script>
+
+<script>
+  //THIS CODE IS MADE BY DHRUV PATEL 2026
+  //IT IS NOT OPEN SOURCE
+  const customWallpapers = [
+    "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/relaxing-new-york-skyline-view-xj0g68sukv02f9g7.jpg", // Original
+    "https://lh4.googleusercontent.com/proxy/EwsJ9M1oZatU8tqCyMkX-Bn1Os8Pai0oSkbanHgUixq5zqcPU0SJMSWzxAmWclhhq4CXbGK7mLib1NLOWugmut3lnCnQRldJ1Ty-77teDetA=w3840-h2160-p-k-no-nd-mv",// Mount Fuji 
+    "https://img.freepik.com/free-photo/breathtaking-shot-deep-blue-ocean-mountain-range-dark-cloudy-day_181624-12585.jpg?semt=ais_user_personalization&w=740&q=80",//Mountain :)
+    "https://lh6.googleusercontent.com/proxy/p0j_F_ba1hPTtS3p0V42nK6hsBye7O9jl78qZyxJBQ7Tr6VKpz9aHHHr6UndLeOGIt2Doe_pNNANSxa6W26MT23UEPAz2JVfOqRMwMYOLvKz=w3840-h2160-p-k-no-nd-mv",//Mountain Side
+    "https://lh6.googleusercontent.com/proxy/GF1EONgYvHorbvXUkf48hsKywH0Bmq-wfQUZAe84VbWVQd6bevZVmyJlfAw_qZZa3lpcdSRu7f1C57KseQedEi9Sj2te3r0J3QrIs8w3uVTB=w3840-h2160-p-k-no-nd-mv",//Cliff
+    "https://images4.alphacoders.com/593/593156.jpg",//Cherry Blosson
+    "https://4kwallpapers.com/images/wallpapers/new-york-city-skyline-panorama-sunset-skyscrapers-6144x2781-4645.jpg"//New York City Day
+  ];
+
+  function setRandomWallpaper() {
+    if (customWallpapers.length > 0) {
+      const randomIndex = Math.floor(Math.random() * customWallpapers.length);
+      const selectedWallpaper = customWallpapers[randomIndex];
+      document.body.style.backgroundImage = `url('${selectedWallpaper}')`;
+    }
+  }
+
+  // Run immediately so it sets behind the loader
+  setRandomWallpaper();
+
+  /* === 1. LOADING SEQUENCE LOGIC === */
+  window.addEventListener("load", function() {
+    const loader = document.getElementById("global-loader-overlay");
+    const heroContent = document.querySelector(".hero-content");
+    
+    // Fade out the loader
+    loader.classList.add("loader-hidden");
+    
+    // Wait 100ms for the curtain to lift before triggering the text entry
+    setTimeout(() => {
+      if (heroContent) {
+        heroContent.classList.add("animate-entry");
+      }
+    }, 100);
+    
+    // Clean up DOM after transition
+    loader.addEventListener("transitionend", function() {
+      if (document.body.contains(loader)) {
+        document.body.removeChild(loader);
+      }
+    });
+  });
+
+  /* === 2. MENU LOGIC === */
+  const pages = [
+    { url: "index.html", title: "HOME", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/relaxing-new-york-skyline-view-xj0g68sukv02f9g7.jpg" },
+    { url: "screensavercustom.html", title: "SCREENSAVER", bgImage: "https://lh3.googleusercontent.com/proxy/DqktQ8hL1prECxznYkcFg-p-5_od1h7qQH4lIzmy-2XSbVUwnSkmRFX38jPl1_Mx-KItvOQ5B-4IgcAIr8xl-Woq_Xd3k2nHyTDRsg=w3840-h2160-p-k-no-nd-mv" },
+    { url: "aboutme.html", title: "ABOUT", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/photo-1535557597501-0fee0a500c57.jpg" },
+    { url: "terminal.html", title: "TERMINAL", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/desktop-wallpaper-for-windows-terminal-minimal-technology.jpg" },
+    { url: "projects.html", title: "PROJECTS", bgImage: "https://lh5.googleusercontent.com/proxy/fc1mylvROPGy4GCEX5ieqeq58emPcesV9vGxaeXiQ1BDNuVSCyTAAqGFRrvD5jMsk5uAOdxMC67KcV-Q69yG0JNRqYFiCvFCeaIu7g=w3840-h2160-p-k-no-nd-mv" }
+  ];
+
+  const overlay = document.getElementById('flywheelOverlay');
+  const hub = document.getElementById('flywheelHub');
+  const mobileBtn = document.getElementById('mobileToggleBtn');
+
+  function buildFlywheel() {
+    // Adjust radius for mobile
+    const radius = window.innerWidth <= 480 ? 100 : 160;
+    const total = pages.length;
+    const step = 360 / total;
+    hub.innerHTML = '';
+
+    pages.forEach((page, index) => {
+      const item = document.createElement('a');
+      item.href = page.url;
+      item.className = 'flywheel-item';
+      item.textContent = page.title;
+      const angle = index * step;
+      item.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)`;
+      item.style.setProperty('--hover-bg', `url('${page.bgImage}')`);
+      hub.appendChild(item);
+    });
+  }
+
+  function toggleFlywheel() {
+    const isActive = overlay.classList.toggle('active');
+    if (isActive) {
+      overlay.removeAttribute('hidden');
+      buildFlywheel(); 
+    } else {
+      setTimeout(() => overlay.setAttribute('hidden', ''), 300);
+    }
+  }
+
+  // Event Listeners for "g"
+  window.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'g') toggleFlywheel();
+    else if (e.key === 'Escape' && overlay.classList.contains('active')) toggleFlywheel();
+  });
+
+  mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFlywheel(); });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) toggleFlywheel(); });
+  window.addEventListener('resize', buildFlywheel);
+  
+  //Flywheel init
+  buildFlywheel();
+  
+</script>
+
+</body>
+</html>

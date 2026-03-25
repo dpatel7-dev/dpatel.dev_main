@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DEBUGGER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1e1e1e;
+            --panel-color: #252526;
+            --accent-green: #00ff41;
+            --accent-red: #ff3333;
+            --text-color: #cccccc;
+            --hole-bg: #3c3c3c;
+        }
+
+        body {
+            margin: 0;
+            background: #111;
+            color: var(--text-color);
+            font-family: 'Fira Code', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            user-select: none;
+        }
+
+        /* The IDE Window */
+        .ide-container {
+            width: 700px;
+            background: var(--bg-color);
+            border: 1px solid #444;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header / Toolbar */
+        .toolbar {
+            background: #333;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .file-tab {
+            background: var(--bg-color);
+            padding: 5px 15px;
+            border-radius: 4px 4px 0 0;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .score-display {
+            font-size: 14px;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* The Grid */
+        .game-area {
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hole {
+            width: 120px;
+            height: 120px;
+            background: var(--hole-bg);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid #222;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        /* The Bug */
+        .bug {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 100%; /* Hidden */
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            transition: top 0.1s;
+            cursor: pointer;
+        }
+
+        /* States */
+        .hole.up .bug {
+            top: 0; /* Visible */
+        }
+
+        .hole.hit .bug {
+            filter: grayscale(100%);
+            transform: scale(0.9);
+        }
+
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 30, 30, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .hidden { display: none !important; }
+
+        h1 { margin: 0 0 10px 0; color: var(--accent-green); font-size: 24px; }
+        p { font-size: 12px; margin-bottom: 20px; text-align: center; line-height: 1.5; }
+
+        button {
+            background: var(--accent-green);
+            border: none;
+            padding: 12px 24px;
+            color: #000;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        button:hover { background: #fff; }
+
+        /* Console Footer */
+        .console-log {
+            height: 100px;
+            background: var(--panel-color);
+            border-top: 1px solid #444;
+            padding: 10px;
+            font-size: 11px;
+            color: #888;
+            overflow-y: auto;
+        }
+        
+        .log-entry { margin-bottom: 4px; }
+        .log-success { color: var(--accent-green); }
+        .log-error { color: var(--accent-red); }
+
+    </style>
+</head>
+<body>
+
+<div class="ide-container">
+    <div class="toolbar">
+        <div class="file-tab">production_code.js</div>
+        <div class="score-display">BUGS_FIXED: <span id="score">0</span></div>
+    </div>
+
+    <div class="game-area">
+        <div id="start-screen" class="overlay">
+            <h1>READY TO DEBUG?</h1>
+            <p>Production is unstable.<br>Squash the bugs before the system crashes.<br>Duration: 15s</p>
+            <button onclick="game.start()">DEPLOY HOTFIX</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>DEPLOYMENT FINISHED</h1>
+            <p>You fixed <span id="final-score">0</span> bugs.</p>
+            <button onclick="game.start()">RESTART SERVER</button>
+        </div>
+
+        <div class="hole" id="hole1"><div class="bug">🐛</div></div>
+        <div class="hole" id="hole2"><div class="bug">🐞</div></div>
+        <div class="hole" id="hole3"><div class="bug">🦟</div></div>
+        <div class="hole" id="hole4"><div class="bug">🪳</div></div>
+        <div class="hole" id="hole5"><div class="bug">🕷️</div></div>
+        <div class="hole" id="hole6"><div class="bug">🦂</div></div>
+    </div>
+
+    <div class="console-log" id="console">
+        <div class="log-entry">> System initialized...</div>
+        <div class="log-entry">> Waiting for user input...</div>
+    </div>
+</div>
+
+<script>
+    /**
+     * THE DEBUGGER ENGINE
+     * Refactored for clean scope and event handling.
+     */
+    class DebuggerGame {
+        constructor() {
+            this.holes = document.querySelectorAll('.hole');
+            this.scoreBoard = document.querySelector('#score');
+            this.finalScoreBoard = document.querySelector('#final-score');
+            this.consoleLog = document.querySelector('#console');
+            
+            this.lastHole = null;
+            this.timeUp = false;
+            this.score = 0;
+            this.activeBugs = []; // Track active timeouts to clear them properly
+
+            // Audio Context for sound effects
+            this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Bind click events to the HOLE, checking target
+            this.holes.forEach(hole => {
+                hole.addEventListener('mousedown', (e) => this.handleInput(e));
+            });
+        }
+
+        randomTime(min, max) {
+            return Math.round(Math.random() * (max - min) + min);
+        }
+
+        randomHole() {
+            const idx = Math.floor(Math.random() * this.holes.length);
+            const hole = this.holes[idx];
+            if (hole === this.lastHole) {
+                return this.randomHole();
+            }
+            this.lastHole = hole;
+            return hole;
+        }
+
+        playSound(type) {
+            if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+            
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+
+            if (type === 'hit') {
+                // High pitch 'ding'
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(800, this.audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, this.audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, this.audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(this.audioCtx.currentTime + 0.1);
+            } else if (type === 'spawn') {
+                // Low pop
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(150, this.audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, this.audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(this.audioCtx.currentTime + 0.1);
+            }
+        }
+
+        log(msg, type = '') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerText = `> ${msg}`;
+            this.consoleLog.prepend(entry);
+        }
+
+        peep() {
+            if (this.timeUp) return;
+
+            const time = this.randomTime(500, 1200);
+            const hole = this.randomHole();
+            
+            // Visuals
+            hole.classList.add('up');
+            hole.classList.remove('hit');
+            const bugChar = hole.querySelector('.bug');
+            bugChar.innerText = this.getRandomBugIcon(); // Reset icon
+            
+            this.playSound('spawn');
+
+            const timer = setTimeout(() => {
+                hole.classList.remove('up');
+                if (!this.timeUp) this.peep();
+            }, time);
+            
+            this.activeBugs.push(timer);
+        }
+
+        getRandomBugIcon() {
+            const icons = ['🐛', '🐞', '🦂'];
+            return icons[Math.floor(Math.random() * icons.length)];
+        }
+
+        start() {
+            // Reset State
+            this.scoreBoard.textContent = 0;
+            this.timeUp = false;
+            this.score = 0;
+            this.activeBugs.forEach(t => clearTimeout(t));
+            this.activeBugs = [];
+            this.consoleLog.innerHTML = '';
+            
+            // UI
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-over-screen').classList.add('hidden');
+            this.log("Starting debug session...");
+
+            // Start Loop
+            this.peep();
+
+            // Game Timer (15 seconds)
+            setTimeout(() => this.endGame(), 15000);
+        }
+
+        endGame() {
+            this.timeUp = true;
+            this.finalScoreBoard.textContent = this.score;
+            document.getElementById('game-over-screen').classList.remove('hidden');
+            this.log(`Session ended. Total Fixes: ${this.score}`, 'log-success');
+        }
+
+        handleInput(e) {
+            if(!e.isTrusted) return; 
+            
+            // Check if we clicked the bug specifically
+            if(!e.target.classList.contains('bug')) return;
+            
+            const bug = e.target;
+            const hole = bug.parentNode;
+
+            // Prevent double clicking
+            if(hole.classList.contains('hit')) return;
+
+            this.score++;
+            this.scoreBoard.textContent = this.score;
+            
+            // Visual Success Feedback
+            hole.classList.add('hit');
+            bug.innerText = "✅"; // Change to checkmark
+            
+            this.playSound('hit');
+            this.log(`Bug patched at line ${Math.floor(Math.random()*500)}`, 'log-success');
+
+            // Remove class after a split second so it drops down
+            setTimeout(() => {
+                hole.classList.remove('up'); 
+            }, 200);
+        }
+    }
+
+    // Initialize
+    const game = new DebuggerGame();
+
+</script>
+</body>
+<script src="global-player.js"></script>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Me!</title>
+<link rel="icon" type="image/png" href="Favicons/aboutme.png">
+<!-- 
+ !MADE BY DHRUV PATEL 2026!
+ THIS CODE IS NOT OPEN SOURCE WHICH MEANS YOU CANNOT COPY THIS
+ THIS CODE IS MADE USING STACKBLITZ AND DEPLOYED USING NETLIFY
+ THIS CODE HAS GoldenRatio CONSOLE INTEGRATED into it
+ THIS CODE AND ONLY THIS CODE AS THE GoldenRatio INTERFACE LICENCE
+ YOU MAY NOT USE THE GoldenRatio CONSOLE IN YOUR INDIVIDUAL CODE
+-->
+<style>
+  :root {
+    --accent: #3b82f6; /* Modern distinct blue */
+    --accent-hover: #2563eb;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* === Reset & Base === */
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)),
+      url('https://uploads.onecompiler.io/446mb4fr3/447cu4ede/photo-1535557597501-0fee0a500c57.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === Main Card Container === */
+  .container {
+    width: 90%;
+    max-width: 700px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 3rem;
+    margin: 40px 0;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === Typography & Layout === */
+  h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, #111, #555);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    display: block;
+    font-family: 'Courier New', monospace; /* Keeping a hint of code style */
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  /* === Skills Badges === */
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  
+  .badge {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+  
+  .badge:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* === Project List Styling === */
+  .project-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+  
+  .project-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .project-list li::before {
+    content: "▹";
+    color: var(--accent);
+    margin-right: 10px;
+  }
+
+  /* === Links & Buttons === */
+  a.link-text {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.2s;
+  }
+  
+  a.link-text::after {
+    content: '';
+    position: absolute; width: 100%; height: 2px;
+    bottom: -2px; left: 0; background-color: var(--accent);
+    transform: scaleX(0); transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+  
+  a.link-text:hover::after {
+    transform: scaleX(1); transform-origin: bottom left;
+  }
+
+  .cta-group {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+  }
+  
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--text-main);
+    color: var(--text-main);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--text-main);
+    color: white;
+  }
+
+  /* === Flywheel Overlay (Kept original logic, refined style) === */
+  #flywheelOverlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(8px);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+  }
+  #flywheelOverlay.active { opacity: 1; pointer-events: all; }
+  
+  .flywheel-hub {
+    position: relative; width: 300px; height: 300px;
+    border-radius: 50%; border: 1px dashed #888;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(0) rotate(-90deg);
+  }
+  #flywheelOverlay.active .flywheel-hub { transform: scale(1) rotate(0deg); }
+
+  .flywheel-item {
+    position: absolute; top: 50%; left: 50%;
+    width: 140px; height: 44px;
+    margin-top: -22px; margin-left: -70px;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Courier New', monospace; 
+    color: #eee; background: #222;
+    border: 1px solid #444; border-radius: 8px;
+    text-decoration: none; font-size: 0.9rem; letter-spacing: 1px;
+    overflow: hidden; z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+  
+  /* Hover effect for flywheel items */
+  .flywheel-item::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: var(--hover-bg);
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 0.3s ease; z-index: -1;
+    filter: brightness(0.6);
+  }
+  .flywheel-item:hover { color: white; border-color: var(--accent); transform: scale(1.05); }
+  .flywheel-item:hover::before { opacity: 1; }
+
+  #overlay-instruction {
+    position: absolute; bottom: 40px;
+    color: #888; font-family: monospace; font-size: 0.9rem;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* Mobile Toggle */
+  #mobileToggleBtn {
+    position: fixed; top: 20px; right: 20px; z-index: 3000;
+    background: rgba(0,0,0,0.8); color: white; border: none;
+    padding: 10px 18px; font-family: monospace;
+    cursor: pointer; border-radius: 6px; font-size: 0.9rem;
+    backdrop-filter: blur(4px);
+  }
+  
+  @media (max-width: 600px) {
+    .container { padding: 2rem 1.5rem; width: 95%; margin: 80px 0 40px 0; }
+    h1 { font-size: 2rem; }
+    .cta-group { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+  /* === PORTABLE PLAYER STYLES === */
+.mini-player-wrapper {
+    /* Local Scoped Variables for Portability */
+    --player-glass: rgba(20, 20, 20, 0.6);
+    --player-border: rgba(255, 255, 255, 0.1);
+    --player-blur: blur(16px);
+    --player-active: #10b981;
+    --player-text: #a1a1aa;
+    
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px;
+    width: 300px; 
+    height: 74px;
+    background: var(--player-glass);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 9999; /* High z-index to sit on top */
+    backdrop-filter: var(--player-blur);
+    border: 1px solid var(--player-border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+    display: flex; 
+    flex-direction: column;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace; /* Ensure font inheritance */
+}
+
+/* Expanded State */
+.mini-player-wrapper.expanded {
+    width: 500px;
+}
+
+.player-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: blur(25px) opacity(0.4);
+    z-index: 0; transition: background-image 0.5s ease;
+    pointer-events: none;
+}
+
+.player-content {
+    position: relative; z-index: 1;
+    display: flex; align-items: center;
+    height: 100%; padding: 0 12px; gap: 12px;
+}
+
+.mini-art {
+    width: 48px; height: 48px;
+    border-radius: 6px; object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+    background: #333; /* Fallback color */
+}
+
+/* === UPDATED FOR CENTER ALIGNMENT === */
+.mini-info { 
+    flex: 1; min-width: 0; 
+    text-align: center; /* Centered Text */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.mini-info h2 { 
+    font-size: 13px; margin: 0 0 2px 0; 
+    font-weight: 700; white-space: nowrap; 
+    display: block; /* Ensures full width */
+    color: #fff;
+}
+
+.mini-info p { 
+    font-size: 11px; color: var(--player-text); 
+    margin: 0; white-space: nowrap; 
+    display: block; /* Ensures full width */
+}
+
+/* Marquee Animation - Snap to left when scrolling */
+.scrolling { 
+    text-align: left;
+    animation: scroll-text 8s linear infinite alternate; 
+}
+
+@keyframes scroll-text {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--scroll-offset)); }
+}
+
+.mini-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.control-btn {
+    background: none; border: none; color: #fff;
+    cursor: pointer; padding: 4px; display: flex;
+    opacity: 0.7; transition: 0.2s;
+}
+.control-btn:hover { opacity: 1; transform: scale(1.1); }
+.control-btn.active {
+    color: var(--player-active);
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.mini-progress-container {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+    background: rgba(255,255,255,0.1); cursor: pointer; z-index: 2;
+}
+.mini-progress-bar { 
+    height: 100%; background: #fff; 
+    width: 0%; transition: width 0.1s linear; 
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .mini-player-wrapper { width: 280px; }
+    .mini-player-wrapper.expanded { width: 280px; } /* Disable expand on mobile */
+    #expand-btn { display: none; }
+}
+@media (max-width: 480px) {
+    .mini-player-wrapper { bottom: 10px; right: 10px; left: 10px; width: auto; }
+}
+</style>
+</head>
+<div id="global-loader-overlay">
+<div class="loader">
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+  <div class="loader-square"></div>
+</div>
+</div>
+
+<style>
+/* 1. The Overlay: Covers the whole screen */
+#global-loader-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: #1a1a1a; /* Dark background so white squares pop */
+z-index: 99999; /* Sits on top of everything */
+display: flex;
+justify-content: center;
+align-items: center;
+transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+
+/* 2. The Original Animation (Optimized) */
+.loader {
+position: relative;
+width: 96px;
+height: 96px;
+transform: rotate(45deg);
+}
+
+.loader-square {
+position: absolute;
+top: 0;
+left: 0;
+width: 28px;
+height: 28px;
+margin: 2px;
+border-radius: 0px;
+background: white;
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+animation: square-animation 10s ease-in-out infinite both;
+}
+
+/* Animation Delays */
+.loader-square:nth-of-type(0) { animation-delay: 0s; }
+.loader-square:nth-of-type(1) { animation-delay: -1.4285714286s; }
+.loader-square:nth-of-type(2) { animation-delay: -2.8571428571s; }
+.loader-square:nth-of-type(3) { animation-delay: -4.2857142857s; }
+.loader-square:nth-of-type(4) { animation-delay: -5.7142857143s; }
+.loader-square:nth-of-type(5) { animation-delay: -7.1428571429s; }
+.loader-square:nth-of-type(6) { animation-delay: -8.5714285714s; }
+.loader-square:nth-of-type(7) { animation-delay: -10s; }
+
+/* Keyframes */
+@keyframes square-animation {
+0% { left: 0; top: 0; }
+10.5% { left: 0; top: 0; }
+12.5% { left: 32px; top: 0; }
+23% { left: 32px; top: 0; }
+25% { left: 64px; top: 0; }
+35.5% { left: 64px; top: 0; }
+37.5% { left: 64px; top: 32px; }
+48% { left: 64px; top: 32px; }
+50% { left: 32px; top: 32px; }
+60.5% { left: 32px; top: 32px; }
+62.5% { left: 32px; top: 64px; }
+73% { left: 32px; top: 64px; }
+75% { left: 0; top: 64px; }
+85.5% { left: 0; top: 64px; }
+87.5% { left: 0; top: 32px; }
+98% { left: 0; top: 32px; }
+100% { left: 0; top: 0; }
+}
+
+/* 3. The Utility Class to Hide it */
+.loader-hidden {
+opacity: 0;
+visibility: hidden;
+pointer-events: none; /* Allows clicking through while fading out */
+}
+</style>
+
+<script>
+// Wait for the whole page to load (images, styles, scripts)
+window.addEventListener("load", function() {
+  const loader = document.getElementById("global-loader-overlay");
+  
+  // Add the class that triggers the CSS transition
+  loader.classList.add("loader-hidden");
+  
+  // Optional: Remove from DOM after transition to free up memory
+  loader.addEventListener("transitionend", function() {
+    // This checks if the user is still on the page before removing
+    if (document.body.contains(loader)) {
+      document.body.removeChild(loader);
+    }
+  });
+});
+</script>
+<body>
+
+<button id="mobileToggleBtn" aria-label="Open menu (G)">MENU [G]</button>
+
+<div id="flywheelOverlay" tabindex="-1" aria-label="Navigation menu overlay" role="dialog" aria-modal="true" hidden>
+  <div class="flywheel-hub" id="flywheelHub" aria-label="Flywheel menu"></div>
+  <div id="overlay-instruction">Press [G] or Click to Close</div>
+</div>
+
+<div class="container" role="main">
+  <header>
+    <h1>Dhruv Patel</h1>
+    <span class="subtitle"><Developer />   <Bug Tester />   <Student /></span>
+  </header>
+
+  <section>
+    <p>
+      I focus on the intersection of <strong>logic and design</strong>. My goal is to make <strong>Quality</strong> websites and make them as cost efficient as possible. All of my websites are carefully thought of and designed by me.
+    </p>
+
+    <div class="tech-stack">
+      <span class="badge">HTML5</span>
+      <span class="badge">CSS3</span>
+      <span class="badge">JavaScript</span>
+      <span class="badge">3D CAD</span>
+      <span class="badge">Git/GitHub</span>
+      <span class="badge">Netlify</span>
+    </div>
+
+    <p>
+      If you ever have a app request feel free to contact me!
+    </p>
+
+    <h3>Recent Projects</h3>
+    <ul class="project-list">
+      <li><strong>School Platform:</strong> A custom resource hub for my local school.</li>
+      <li><strong>Lacrosse Analyzer:</strong> Speed & swing mechanics analysis tool.</li>
+      <li><strong>Portfolio:</strong> The site you are visiting right now.</li>
+    </ul>
+
+    <div class="cta-group">
+      <a href="projects.html" class="btn btn-primary">View Projects</a>
+      <a href="mailto:dpatel.home723@gmail.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </section>
+</div>
+
+
+<script>
+  // === Flywheel Logic ===
+  const pages = [
+    { url: "index.html", title: "HOME", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/relaxing-new-york-skyline-view-xj0g68sukv02f9g7.jpg" },
+    { url: "screensavercustom.html", title: "SCREENSAVER", bgImage: "https://lh3.googleusercontent.com/proxy/DqktQ8hL1prECxznYkcFg-p-5_od1h7qQH4lIzmy-2XSbVUwnSkmRFX38jPl1_Mx-KItvOQ5B-4IgcAIr8xl-Woq_Xd3k2nHyTDRsg=w3840-h2160-p-k-no-nd-mv" },
+    { url: "aboutme.html", title: "ABOUT ME", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/photo-1535557597501-0fee0a500c57.jpg" },
+    { url: "terminal.html", title: "TERMINAL", bgImage: "https://uploads.onecompiler.io/446mb4fr3/447cu4ede/desktop-wallpaper-for-windows-terminal-minimal-technology.jpg" },
+    { url: "projects.html", title: "PROJECTS", bgImage: "https://lh5.googleusercontent.com/proxy/fc1mylvROPGy4GCEX5ieqeq58emPcesV9vGxaeXiQ1BDNuVSCyTAAqGFRrvD5jMsk5uAOdxMC67KcV-Q69yG0JNRqYFiCvFCeaIu7g=w3840-h2160-p-k-no-nd-mv" }
+  ];
+
+  const overlay = document.getElementById('flywheelOverlay');
+  const hub = document.getElementById('flywheelHub');
+  const mobileBtn = document.getElementById('mobileToggleBtn');
+
+  function buildFlywheel() {
+    // Increased radius slightly for better spacing
+    const radius = 160; 
+    const total = pages.length;
+    const step = 360 / total;
+
+    hub.innerHTML = '';
+
+    pages.forEach((page, index) => {
+      const item = document.createElement('a');
+      item.href = page.url;
+      item.className = 'flywheel-item';
+      item.textContent = page.title;
+      
+      // Calculate position
+      const angle = index * step;
+      // Rotation logic ensures text stays upright
+      item.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)`;
+      
+      item.style.setProperty('--hover-bg', `url('${page.bgImage}')`);
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `Go to ${page.title}`);
+      hub.appendChild(item);
+    });
+  }
+
+  function toggleFlywheel() {
+    const isActive = overlay.classList.toggle('active');
+    if(isActive) {
+      overlay.removeAttribute('hidden');
+      overlay.focus();
+    } else {
+      setTimeout(() => overlay.setAttribute('hidden', ''), 300); // Wait for transition
+    }
+  }
+
+  buildFlywheel();
+
+  // Keyboard shortcut
+  window.addEventListener('keydown', e => {
+    if(e.key.toLowerCase() === 'g') toggleFlywheel();
+    else if(e.key === 'Escape' && overlay.classList.contains('active')) toggleFlywheel();
+  });
+
+  // Mobile menu toggle
+  mobileBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    toggleFlywheel();
+  });
+
+  // Close overlay if clicking backdrop
+  overlay.addEventListener('click', e => {
+    if(e.target === overlay) toggleFlywheel();
+  });
+</script>
+<script src="global-player.js"></script>
+</body>
+</html>

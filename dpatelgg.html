@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dpatel.gg</title>
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            /* Palette matches the Mount Fuji background */
+            --bg-overlay: linear-gradient(to bottom, rgba(248, 250, 252, 0.3), rgba(248, 250, 252, 0.7));
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #3b82f6; 
+            --primary-dark: #1d4ed8;
+            --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --radius: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-image: url("https://images.squarespace-cdn.com/content/v1/6683b1f0c2de43611580eee6/a2e980a9-0a96-4008-ba49-3502afbcce82/mt-fuji-japan-7081138_1280-pixabay-202408300-yoshitaka2.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-overlay);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- 2. LAYOUT --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- 3. UIVERSE HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            margin-bottom: 4rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.05em;
+        }
+        .logo span { color: var(--primary); }
+
+        /* Uiverse Element 1: Hover Underline Animation */
+        .socials { display: flex; gap: 2rem; }
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover { color: var(--primary); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* --- 4. HERO --- */
+        .hero {
+            padding: 4rem 0 6rem 0;
+            max-width: 700px;
+        }
+
+        .hero h1 { 
+            font-size: 3.5rem; 
+            line-height: 1.1; 
+            margin-bottom: 1.5rem; 
+            font-weight: 800;
+            color: #1e293b;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+        }
+        
+        .hero p { 
+            font-size: 1.2rem; 
+            color: var(--text-muted); 
+            background: rgba(255,255,255,0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+
+        /* --- 5. GRID & CARDS --- */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-glass);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.15);
+            border-color: white;
+        }
+
+        .card-image {
+            height: 180px;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .card-image-placeholder {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s ease;
+        }
+        
+        .game-card:hover .card-image-placeholder { transform: scale(1.1); }
+
+        .card-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main); }
+        .card-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+
+        /* Uiverse Element 2: Gradient Border Tags */
+        .tags { display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            /* Creating the gradient border look */
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2); 
+        }
+
+        /* Uiverse Element 3: "Arrow Slide" Button */
+        /* This is a popular customized CSS button pattern */
+        .uiverse-btn {
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+        }
+
+        .uiverse-btn span {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .uiverse-btn::before {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .uiverse-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            z-index: 1;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .uiverse-btn:hover {
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .uiverse-btn:hover span {
+            transform: translateX(-10px); /* Push text left */
+        }
+
+        .uiverse-btn:hover::before {
+            opacity: 1;
+            right: 20px; /* Bring arrow in */
+        }
+
+        .uiverse-btn:hover::after {
+            transform: translateX(0); /* Slide darker background in */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; gap: 1rem; border-radius: 20px; }
+            .socials a { margin: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">dpatel<span>.gg</span></div>
+            <nav class="socials">
+                <a href="/index.html" class="nav-link">Work</a>
+                <a href="/aboutme.html" class="nav-link">About</a>
+                <a href="/projects.html" class="nav-link">Lab</a>
+                <a href="/Games/dcash.html" class="nav-link">dcash</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Engineered for<br>clarity and scale.</h1>
+            <p>Full-stack developer crafting efficient, immersive digital experiences.</p>
+        </section>
+
+        <main id="game-container" class="game-grid">
+            </main>
+
+        <footer>
+            &copy; 2026 dpatel.gg
+        </footer>
+    </div>
+
+    <script>
+        const games = [
+            {
+                title: "Algebra Dash",
+                description: "Like Geometry Dash but worse",
+                tags: ["Addicting", "Geometry Dash"],
+                link: "/Games/algebradash.html",
+                // Matching gradients to the mountain landscape
+                gradient: ["#a5f3fc", "#3b82f6"] 
+            },
+            {
+                title: "Ball and Wall",
+                description: "A physics-based reflex engine inspired by Squash. High-precision ball mechanics.",
+                tags: ["Hard", "Physics"],
+                link: "/Games/ballandwall.html",
+                gradient: ["#c4b5fd", "#818cf8"] 
+            },
+            {
+                title: "Neon dash",
+                description: "Visualizing neural networks through logic puzzles. A minimalist approach to AI education.",
+                tags: ["React", "AI/ML"],
+                link: "/Games/neonrun.html",
+                gradient: ["#6ee7b7", "#3b82f6"] 
+            },
+            {
+                title: "Cyber Defense",
+                description: "Strategic tower defense. Complex state management handled efficiently in pure Canvas API.",
+                tags: ["Strategy", "Canvas"],
+                link: "#",
+                gradient: ["#93c5fd", "#60a5fa"] 
+            }
+        ];
+
+        const container = document.getElementById('game-container');
+
+        games.forEach(game => {
+            const card = document.createElement('article');
+            card.className = 'game-card';
+            const tagHtml = game.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            const gradientStyle = `linear-gradient(135deg, ${game.gradient[0]}, ${game.gradient[1]})`;
+
+            card.innerHTML = `
+                <div class="card-image">
+                    <div class="card-image-placeholder" style="background: ${gradientStyle};"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">${game.title}</h3>
+                        <div class="tags">${tagHtml}</div>
+                    </div>
+                    <p class="card-desc">${game.description}</p>
+                    
+                    <a href="${game.link}" class="uiverse-btn">
+                        <span>View Project</span>
+                    </a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

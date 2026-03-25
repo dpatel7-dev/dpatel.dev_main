@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquashStream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Favicons/squash-tennis.png">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #cbd5e1;
+        }
+
+        /* Zen Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .glass-button {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* Active Tab Styling */
+        .tab-btn.active {
+            color: #2dd4bf; /* Teal-400 */
+            border-bottom: 1px solid #2dd4bf;
+        }
+        .tab-btn {
+            color: #64748b;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { color: #cbd5e1; }
+
+        .active-card {
+            background: rgba(45, 212, 191, 0.05);
+            border-color: rgba(45, 212, 191, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Heart Animation */
+        .heart-icon.liked { fill: #f87171; stroke: #f87171; }
+    </style>
+</head>
+<body class="flex flex-col items-center p-6 lg:p-10">
+
+    <header class="w-full max-w-7xl flex justify-between items-end mb-10 fade-in">
+        <div class="flex flex-col gap-1">
+            <h1 class="text-2xl font-light tracking-wide text-slate-100">Squash<span class="font-normal text-teal-200/80">Stream</span></h1>
+            <p class="text-xs text-slate-500 font-light tracking-widest uppercase">Chill and Watch Squash</p>
+        </div>
+        
+        <div class="flex gap-3">
+             <button onclick="clearStorage()" class="glass-button px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-red-400">
+                Clear Data
+            </button>
+            <button onclick="init()" class="glass-button w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 fade-in" style="animation-delay: 0.1s;">
+        
+        <section class="lg:col-span-8 flex flex-col gap-6">
+            <div class="glass-panel rounded-3xl overflow-hidden aspect-video relative shadow-2xl">
+                <iframe id="main-player" class="w-full h-full opacity-0 transition-opacity duration-1000" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen onload="this.style.opacity=1"></iframe>
+                
+                <div id="player-placeholder" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/40 backdrop-blur-sm z-10 transition-all duration-700">
+                    <div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        </svg>
+                    </div>
+                    <p class="text-slate-300 font-light text-lg tracking-wide">Select a match</p>
+                </div>
+            </div>
+
+            <div class="flex items-start justify-between px-2">
+                <div class="flex flex-col gap-2 max-w-2xl">
+                    <h2 id="current-title" class="text-xl text-slate-100 font-light leading-relaxed">Ready to watch?</h2>
+                    <p id="current-desc" class="text-slate-400 text-sm font-light">Select a video from the list.</p>
+                </div>
+
+                <button id="fav-btn" onclick="toggleFavorite()" class="glass-button p-3 rounded-full text-slate-400 hover:bg-white/5 disabled:opacity-50" disabled>
+                    <svg id="heart-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 heart-icon transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <aside class="lg:col-span-4 h-[600px] flex flex-col glass-panel rounded-3xl p-6 relative">
+            <div class="flex gap-6 mb-6 px-1 border-b border-white/5 pb-2">
+                <button id="tab-latest" onclick="switchTab('latest')" class="tab-btn active text-sm uppercase tracking-widest font-medium pb-2">Latest</button>
+                <button id="tab-saved" onclick="switchTab('saved')" class="tab-btn text-sm uppercase tracking-widest font-medium pb-2">Saved</button>
+            </div>
+            
+            <div id="playlist" class="flex-1 overflow-y-auto space-y-4 pr-2">
+                </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#161f30] to-transparent rounded-b-3xl pointer-events-none"></div>
+        </aside>
+
+    </main>
+
+    <script>
+        // --- CONFIG ---
+        const CHANNEL_ID = 'UCklie6BM0fhFvzWYqQVoCTA';
+        const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+        const API_ENDPOINT = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+        // --- STATE ---
+        let latestVideos = [];
+        let savedVideos = JSON.parse(localStorage.getItem('squash_favs')) || [];
+        let currentVideo = null;
+        let currentTab = 'latest'; // 'latest' or 'saved'
+
+        // --- ELEMENTS ---
+        const playlistEl = document.getElementById('playlist');
+        const mainPlayer = document.getElementById('main-player');
+        const playerPlaceholder = document.getElementById('player-placeholder');
+        const currentTitle = document.getElementById('current-title');
+        const currentDesc = document.getElementById('current-desc');
+        const favBtn = document.getElementById('fav-btn');
+        const heartIcon = document.getElementById('heart-icon');
+        const tabLatest = document.getElementById('tab-latest');
+        const tabSaved = document.getElementById('tab-saved');
+
+        // --- INIT ---
+        async function init() {
+            // Load Latest
+            playlistEl.innerHTML = `<div class="flex justify-center pt-10"><div class="w-1 h-8 bg-teal-500/50 rounded-full animate-pulse"></div></div>`;
+            try {
+                const res = await fetch(API_ENDPOINT);
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    // Map RSS data to our internal clean format
+                    latestVideos = data.items.map(item => ({
+                        id: item.guid.split(':')[2],
+                        title: item.title.replace('| FREE FULL MATCH', '').replace('Full Match', ''),
+                        date: new Date(item.pubDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+                        thumb: `https://i.ytimg.com/vi/${item.guid.split(':')[2]}/mqdefault.jpg`
+                    }));
+                    renderPlaylist();
+                }
+            } catch (error) {
+                console.error(error);
+                playlistEl.innerHTML = `<p class="text-center text-xs text-red-400">Error loading feed</p>`;
+            }
+        }
+
+        // --- RENDER ---
+        function renderPlaylist() {
+            playlistEl.innerHTML = '';
+            const videosToRender = currentTab === 'latest' ? latestVideos : savedVideos;
+
+            if (videosToRender.length === 0) {
+                playlistEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-40 opacity-40">
+                        <p class="text-sm font-light">No matches found here.</p>
+                        ${currentTab === 'saved' ? '<p class="text-xs mt-2">Click the heart icon to save matches.</p>' : ''}
+                    </div>`;
+                return;
+            }
+
+            videosToRender.forEach(video => {
+                const card = document.createElement('div');
+                card.className = `group flex items-center gap-4 p-3 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/5 border border-transparent hover:border-white/5`;
+                
+                // Highlight active video
+                if (currentVideo && currentVideo.id === video.id) {
+                    card.classList.add('active-card');
+                }
+                
+                card.innerHTML = `
+                    <div class="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-slate-800 shadow-lg">
+                        <img src="${video.thumb}" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500 scale-110 group-hover:scale-100">
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <h4 class="text-sm text-slate-200 font-normal leading-snug group-hover:text-teal-200 transition-colors line-clamp-2">${video.title}</h4>
+                        <span class="text-xs text-slate-500 mt-1 font-light group-hover:text-slate-400">${video.date}</span>
+                    </div>
+                `;
+
+                card.onclick = () => loadVideo(video);
+                playlistEl.appendChild(card);
+            });
+        }
+
+        // --- ACTIONS ---
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update Tab UI
+            if (tab === 'latest') {
+                tabLatest.classList.add('active');
+                tabSaved.classList.remove('active');
+            } else {
+                tabLatest.classList.remove('active');
+                tabSaved.classList.add('active');
+            }
+            
+            renderPlaylist();
+        }
+
+        function loadVideo(video) {
+            currentVideo = video;
+            
+            // UI Updates
+            playerPlaceholder.style.opacity = '0';
+            setTimeout(() => playerPlaceholder.style.display = 'none', 700);
+            
+            mainPlayer.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
+            currentTitle.textContent = video.title;
+            currentDesc.textContent = "Now Playing";
+            
+            // Enable Heart Button
+            favBtn.disabled = false;
+            updateHeartIcon();
+            
+            // Re-render list to show active state highlight
+            renderPlaylist();
+        }
+
+        function toggleFavorite() {
+            if (!currentVideo) return;
+
+            const index = savedVideos.findIndex(v => v.id === currentVideo.id);
+            
+            if (index === -1) {
+                // Add to favs
+                savedVideos.push(currentVideo);
+            } else {
+                // Remove from favs
+                savedVideos.splice(index, 1);
+            }
+
+            // Save to LocalStorage
+            localStorage.setItem('squash_favs', JSON.stringify(savedVideos));
+            
+            updateHeartIcon();
+            
+            // If we are on the saved tab, refresh the list immediately
+            if (currentTab === 'saved') {
+                renderPlaylist();
+            }
+        }
+
+        function updateHeartIcon() {
+            if (!currentVideo) return;
+            const isFav = savedVideos.some(v => v.id === currentVideo.id);
+            
+            if (isFav) {
+                heartIcon.classList.add('liked'); // Filled Red
+            } else {
+                heartIcon.classList.remove('liked'); // Outline
+            }
+        }
+        
+        function clearStorage() {
+            if(confirm('Clear all saved favorites?')) {
+                localStorage.removeItem('squash_favs');
+                savedVideos = [];
+                if(currentTab === 'saved') renderPlaylist();
+                updateHeartIcon();
+            }
+        }
+
+        // Start
+        init();
+
+    </script>
+</body>
+</html>

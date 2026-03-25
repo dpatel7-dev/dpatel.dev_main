@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+<title>Projects | Portfolio</title>
+
+<link rel="icon" type="image/png" href="Favicons/layers-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* === PALETTE: "Midnight Professional" === */
+    --bg-deep: #0f172a; 
+    --bg-card: rgba(30, 41, 59, 0.4); /* Slightly lighter for contrast */
+    
+    /* Electric Cyan Accent */
+    --accent-primary: #38bdf8; 
+    --accent-glow: rgba(56, 189, 248, 0.4);
+    
+    --glass-border: rgba(255, 255, 255, 0.08); 
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    --font-main: 'Inter', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+    
+    /* Physics */
+    --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* === RESET & BASE === */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+   
+  body {
+    margin: 0;
+    font-family: var(--font-main);
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+    gap: 40px;
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: 
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.6)),
+      url('https://wallpapers.com/images/hd/calm-aesthetic-desktop-gsl5ddppseom3va8.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+  }
+
+  /* Ambient Glow */
+  .glow-spot {
+    position: fixed;
+    width: 100vw; height: 100vh;
+    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 70%);
+    top: 0; left: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* === MAIN CONTAINER === */
+  .container {
+    max-width: 1100px;
+    width: 100%;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .container.animate-entry {
+    animation: fadeUp 0.8s var(--ease-smooth) forwards;
+  }
+
+  header {
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0;
+    background: linear-gradient(180deg, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* === GRID === */
+  ul.project-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* === CARDS === */
+  li.project-item {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; 
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s var(--ease-smooth);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+    
+    /* Animation Init */
+    opacity: 0;
+    animation: fadeUp 0.6s var(--ease-smooth) forwards;
+  }
+
+  /* Card Hover */
+  @media (hover: hover) {
+    li.project-item:hover {
+      transform: translateY(-6px);
+      background: rgba(30, 41, 59, 0.8);
+      border-color: rgba(56, 189, 248, 0.3); /* Subtle Cyan Border */
+      box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  li.project-item strong {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+    display: block;
+    letter-spacing: -0.01em;
+  }
+
+  li.project-item p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    flex-grow: 1;
+    margin-bottom: 2rem;
+  }
+
+  /* === NEW ANIMATED BUTTONS: "Arrow Reveal" === */
+  .pro-btn {
+    align-self: flex-start;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Initial State */
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-primary);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: all 0.3s var(--ease-smooth);
+  }
+
+  /* The Arrow (Hidden by default) */
+  .pro-btn::after {
+    content: '→';
+    position: absolute;
+    right: 20px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s var(--ease-elastic);
+    font-weight: bold;
+  }
+
+  /* The Text Wrapper (So we can slide it) */
+  .pro-btn span {
+    transition: transform 0.3s var(--ease-elastic);
+    display: block;
+  }
+
+  /* Hover Effects */
+  .pro-btn:hover {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent-primary);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    padding-right: 40px; /* Make room for arrow */
+  }
+
+  .pro-btn:hover span {
+    transform: translateX(-5px); /* Slide text left */
+  }
+
+  .pro-btn:hover::after {
+    opacity: 1;
+    transform: translateX(0); /* Slide arrow in */
+    right: 18px;
+  }
+
+  .pro-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* === SECRET SEARCH BAR === */
+  #secretCodeForm {
+    width: 100%; max-width: 400px;
+    margin: 60px auto 0 auto;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s var(--ease-smooth) forwards;
+  }
+
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  #secretInput {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 14px 16px 14px 44px;
+    color: var(--text-main);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  #secretInput:focus {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+  }
+
+  #secretSubmit { display: none; }
+
+  /* === TOAST === */
+  .toast-container {
+    position: fixed; bottom: 30px; right: 30px; 
+    z-index: 9999;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .toast {
+    background: #1e293b;
+    border-left: 4px solid var(--accent-primary);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+    animation: slideInRight 0.4s var(--ease-smooth) forwards, fadeOut 0.4s ease 3.5s forwards;
+    opacity: 0; 
+    display: flex; align-items: center; gap: 12px;
+  }
+  .toast.error { border-color: #ef4444; }
+  .toast.success { border-color: #22c55e; }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInRight { 
+    from { transform: translateX(30px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fadeOut { to { opacity: 0; } }
+
+  /* Stagger Delays */
+  li.project-item:nth-child(1) { animation-delay: 0.1s; }
+  li.project-item:nth-child(2) { animation-delay: 0.15s; }
+  li.project-item:nth-child(3) { animation-delay: 0.2s; }
+  li.project-item:nth-child(4) { animation-delay: 0.25s; }
+  li.project-item:nth-child(5) { animation-delay: 0.3s; }
+  li.project-item:nth-child(6) { animation-delay: 0.35s; }
+
+  /* === FLYWHEEL MENU & TOGGLE === */
+  #flywheelOverlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.95); /* More solid for focus */
+    backdrop-filter: blur(10px);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+  }
+  #flywheelOverlay.active { opacity: 1; pointer-events: all; }
+
+  .flywheel-item {
+    position: absolute;
+    top: 50%; left: 50%; 
+    display: flex; justify-content: center; align-items: center;
+    font-family: var(--font-main); 
+    font-weight: 500;
+    color: var(--text-muted);
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px; 
+    text-decoration: none; 
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    opacity: 0; 
+    width: 140px; height: 50px;
+    font-size: 0.9rem;
+    z-index: 2001;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  }
+   
+  @media (hover: hover) {
+    .flywheel-item:hover {
+      background: var(--accent-primary);
+      color: #0f172a;
+      transform: translate(var(--tx), var(--ty)) scale(1.1) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      z-index: 2002;
+      border-color: var(--accent-primary);
+    }
+  }
+
+  /* Mobile Toggle with Pulse Animation */
+  #mobileToggleBtn {
+    position: fixed; top: 24px; right: 24px; z-index:3000;
+    background: rgba(15, 23, 42, 0.7);
+    color: var(--text-main); 
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px; 
+    font-family: var(--font-main); font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; border-radius: 50px;
+    transition: all 0.3s var(--ease-elastic);
+  }
+  
+  #mobileToggleBtn:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    transform: scale(1.05);
+  }
+
+  /* === LOADER (Minimalist) === */
+  #global-loader-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-deep);
+    z-index: 99999;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+  }
+  .loader { position: relative; width: 60px; height: 60px; transform: rotate(45deg); }
+  .loader-square {
+    position: absolute; top: 0; left: 0; width: 18px; height: 18px; margin: 1px;
+    background: var(--accent-primary); /* Cyan loader */
+    animation: square-animation 10s ease-in-out infinite both;
+  }
+  .loader-square:nth-of-type(1) { animation-delay: -1.428s; }
+  .loader-square:nth-of-type(2) { animation-delay: -2.857s; }
+  .loader-square:nth-of-type(3) { animation-delay: -4.285s; }
+  .loader-square:nth-of-type(4) { animation-delay: -5.714s; }
+  .loader-square:nth-of-type(5) { animation-delay: -7.142s; }
+  .loader-square:nth-of-type(6) { animation-delay: -8.571s; }
+  .loader-square:nth-of-type(7) { animation-delay: -10s; }
+
+  @keyframes square-animation {
+    0%,10.5% { left:0; top:0; } 12.5%,23% { left:20px; top:0; } 25%,35.5% { left:40px; top:0; }
+    37.5%,48% { left:40px; top:20px; } 50%,60.5% { left:20px; top:20px; }
+    62.5%,73% { left:20px; top:40px; } 75%,85.5% { left:0; top:40px; }
+    87.5%,98% { left:0; top:20px; } 100% { left:0; top:0; }
+  }
+  .loader-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+</style>
+</head>
+
+<body>
+
+<div id="global-loader-overlay">
+<div class="loader">
+  <div class="loader-square"></div><div class="loader-square"></div><div class="loader-square"></div>
+  <div class="loader-square"></div><div class="loader-square"></div><div class="loader-square"></div>
+  <div class="loader-square"></div>
+</div>
+</div>
+
+<div class="glow-spot"></div>
+<div id="toastArea" class="toast-container"></div>
+
+<div id="flywheelOverlay" tabindex="-1" role="dialog" aria-hidden="true">
+  <div id="flywheelHub"></div> 
+</div>
+
+<button id="mobileToggleBtn">Menu</button>
+
+<div class="container">
+  <header>
+    <h1>Selected Works</h1>
+    <div class="subtitle">Engineering & Development Portfolio</div>
+  </header>
+  
+  <ul class="project-list">
+    <li class="project-item" tabindex="0">
+      <strong>MKA Co-Lab Website</strong>
+      <p>A central hub for my school's Robotics Center.(Link Not Attached for privacy purposes) Built with HTML5, CSS3, and JavaScript. Deployed via Netlify.</p>
+    </li>
+
+    <li class="project-item" tabindex="0">
+      <strong>Lacrosse Analytics</strong>
+      <p>Data visualization tools for ball speed and swing mechanics. Developed using Python in Google Colab.(Private Project)</p>
+    </li>
+
+    <li class="project-item" tabindex="0">
+      <strong>Portfolio V1</strong>
+      <p>This website. Please explore around :)<p>
+    </li>
+
+    <li class="project-item" tabindex="0">
+      <strong>Ball & Wall</strong>
+      <p>A physics-based reflex engine inspired by Squash. High-precision ball mechanics.</p>
+      <a href="ballandwall.html" class="pro-btn"><span>Launch Game Engine!</span></a>
+    </li>
+
+    <li class="project-item" tabindex="0">
+      <strong>Algebra Dash</strong>
+      <p>Like Geometry Dash but Worse</p>
+      <a href="algebradash.html" class="pro-btn"><span>Play!</span></a>
+    </li>
+
+    <li class="project-item" tabindex="0">
+      <strong>R00T_Chat</strong>
+      <p>Peer-to-peer messaging application using WebRTC and PeerJS.</p>
+      <a href="rootchat.html" class="pro-btn"><span>Chat!</span></a>
+    </li>
+
+    <li class="project-item" tabindex="0">
+    <strong>SquashStream</strong>
+    <p>A squash streaming platform</p>
+    <a href="squashstream.html" class="pro-btn"><span>Watch Squash!</span></a>
+  </li>
+  </ul>
+
+  <form id="secretCodeForm">
+    <div class="input-wrapper">
+      <span class="search-icon">/</span>
+      <input type="text" id="secretInput" placeholder="Enter command..." autocomplete="off" required />
+    </div>
+    <button type="submit" id="secretSubmit">Go</button>
+  </form>
+</div>
+
+<script>
+  /* === 1. LOADER & ANIMATION SEQUENCE === */
+  window.addEventListener("load", function() {
+    const loader = document.getElementById("global-loader-overlay");
+    const container = document.querySelector(".container");
+    
+    loader.classList.add("loader-hidden");
+    
+    setTimeout(() => {
+      if(container) container.classList.add("animate-entry");
+    }, 200);
+
+    loader.addEventListener("transitionend", function() {
+      if (document.body.contains(loader)) document.body.removeChild(loader);
+    });
+  });
+
+  /* === 2. FLYWHEEL LOGIC === */
+  const pages = [
+    { url: "index.html", title: "Home" },
+    { url: "screensavercustom.html", title: "Saver" },
+    { url: "aboutme.html", title: "About" },
+    { url: "terminal.html", title: "Terminal" },
+    { url: "projects.html", title: "Work" }
+  ];
+
+  const overlay = document.getElementById('flywheelOverlay');
+  const hub = document.getElementById('flywheelHub');
+  const mobileBtn = document.getElementById('mobileToggleBtn');
+
+  function buildFlywheel() {
+    const width = window.innerWidth;
+    const isMobile = width <= 768;
+    const radius = isMobile ? (width * 0.35) : 160;
+    
+    const existingItems = overlay.querySelectorAll('.flywheel-item');
+    existingItems.forEach(el => el.remove());
+
+    const total = pages.length;
+    const startAngle = -90 * (Math.PI / 180);
+    const step = (2 * Math.PI) / total;
+
+    pages.forEach((page, index) => {
+      const item = document.createElement('a');
+      item.href = page.url;
+      item.className = 'flywheel-item';
+      item.textContent = page.title;
+      item.setAttribute('tabindex', '0');
+
+      const angle = startAngle + (index * step);
+      const x = Math.round(radius * Math.cos(angle));
+      const y = Math.round(radius * Math.sin(angle));
+
+      const w = 140; const h = 50;
+      const tx = x - (w/2);
+      const ty = y - (h/2);
+      
+      item.style.setProperty('--tx', `${tx}px`);
+      item.style.setProperty('--ty', `${ty}px`);
+      item.style.transform = `translate(${tx}px, ${ty}px)`;
+
+      overlay.appendChild(item);
+    });
+  }
+
+  function toggleFlywheel() {
+    const isActive = overlay.classList.toggle('active');
+    overlay.setAttribute('aria-hidden', !isActive);
+    
+    if(isActive) {
+        overlay.focus();
+        document.body.style.overflow = 'hidden';
+        const items = document.querySelectorAll('.flywheel-item');
+        items.forEach((item, i) => {
+          item.style.opacity = '0';
+          item.style.transitionDelay = `${i * 50}ms`;
+          void item.offsetWidth; 
+          item.style.opacity = '1';
+        });
+    } else {
+        document.body.style.overflow = '';
+        const items = document.querySelectorAll('.flywheel-item');
+        items.forEach(item => item.style.transitionDelay = '0ms');
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    clearTimeout(window.resizeTimer);
+    window.resizeTimer = setTimeout(buildFlywheel, 100);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === '`' || e.key === '~') toggleFlywheel();
+    if (e.key === 'Escape' && overlay.classList.contains('active')) toggleFlywheel();
+  });
+
+  mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFlywheel(); });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) toggleFlywheel(); });
+
+  /* === NOTIFICATIONS & SECRET LOGIC === */
+  function showNotification(message, type = 'error') {
+    const area = document.getElementById('toastArea');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = message;
+    area.appendChild(toast);
+    setTimeout(() => { toast.remove(); }, 4000);
+  }
+
+  document.getElementById('secretCodeForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = document.getElementById('secretInput');
+    const val = input.value.trim().toLowerCase();
+    
+    const routes = {
+      'opensesame': 'secretpages/secret.html',
+      'debugger': 'secretpages/debugger.html',
+      'lunar': 'secretpages/lunarlander.html', 
+      'iamr00t': '/rootchat.html'      
+    };
+
+    input.blur();
+
+    if (routes[val]) {
+      showNotification('Access Granted', 'success');
+      setTimeout(() => { window.location.href = routes[val]; }, 1000); 
+    } else {
+      input.animate([
+        { transform: 'translateX(0)' }, { transform: 'translateX(-5px)' },
+        { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }
+      ], { duration: 200 });
+      showNotification('Unknown command', 'error');
+    }
+  });
+  
+  buildFlywheel();
+</script>
+<script src="global-player.js"></script>
+</body>
+</html>
